@@ -1,0 +1,16 @@
+server:
+  port: "8082"
+  mode: "debug"
+
+redis:
+  addr: "localhost:6379"
+  password: ""
+  db: 1
+
+template:
+  base_path: "resources/templates"
+
+cache:
+  enabled: true
+  ttl_seconds: 86400
+  max_cache_size_mb: 500

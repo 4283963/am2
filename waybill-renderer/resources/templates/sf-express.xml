@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<waybill id="sf-express" name="顺丰国际面单" carrier="sf-express" width="100" height="150" orientation="portrait">
+    <layout margin-top="5" margin-bottom="5" margin-left="5" margin-right="5"/>
+    <zpl-config density="8" label-width="800" label-length="1200" print-speed="3" media-tracking="web"/>
+    <fields>
+        <field name="carrier_name" type="text" x="35" y="5" font-size="16" bold="true" align="center">顺丰国际</field>
+        <field name="waybill_no_label" type="text" x="5" y="20" font-size="10">运单号:</field>
+        <field name="waybill_no" type="text" x="30" y="20" font-size="10" bold="true">{{.waybill_no}}</field>
+        <field name="line1" type="line" x="5" y="30" width="90"/>
+        <field name="sender_label" type="text" x="5" y="35" font-size="11" bold="true">FROM</field>
+        <field name="sender_name" type="text" x="5" y="43" font-size="10">{{.sender.name}}</field>
+        <field name="sender_phone" type="text" x="5" y="50" font-size="10">{{.sender.phone}}</field>
+        <field name="sender_country" type="text" x="5" y="57" font-size="9">{{.sender.country}}</field>
+        <field name="line2" type="line" x="5" y="65" width="90"/>
+        <field name="receiver_label" type="text" x="5" y="70" font-size="11" bold="true">TO</field>
+        <field name="receiver_name" type="text" x="5" y="78" font-size="10">{{.recipient.name}}</field>
+        <field name="receiver_phone" type="text" x="5" y="85" font-size="10">{{.recipient.phone}}</field>
+        <field name="receiver_country" type="text" x="5" y="92" font-size="9">{{.recipient.country}}</field>
+        <field name="receiver_address" type="text" x="5" y="99" font-size="8" width="90">{{.recipient.address}}</field>
+        <field name="weight_label" type="text" x="5" y="110" font-size="8">Weight:</field>
+        <field name="weight" type="text" x="35" y="110" font-size="8">{{.goods.weight}} {{.goods.weight_label}}</field>
+        <field name="line3" type="line" x="5" y="115" width="90"/>
+        <field name="qrcode" type="qrcode" x="5" y="120" width="25">{{.waybill_no}}</field>
+        <field name="barcode" type="barcode" x="35" y="122" width="60" height="10">{{.waybill_no}}</field>
+    </fields>
+</waybill>

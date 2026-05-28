@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: waybill-redis
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - waybill-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+  waybill-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: waybill-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      - CONFIG_PATH=configs/config.yaml
+    networks:
+      - waybill-network
+    restart: unless-stopped
+
+volumes:
+  redis_data:
+
+networks:
+  waybill-network:
+    driver: bridge
